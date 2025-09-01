@@ -3,6 +3,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import axios from 'axios';
+import { API_ENDPOINTS } from '../config/api';
 
 // Validation schema using Zod
 const schoolSchema = z.object({
@@ -85,7 +86,7 @@ const AddSchool = () => {
       }
 
       // Send to backend
-      const response = await axios.post('http://localhost:3000/schools', formData, {
+      const response = await axios.post(API_ENDPOINTS.SCHOOLS, formData, {
         headers: {
           'Content-Type': 'multipart/form-data',
         },

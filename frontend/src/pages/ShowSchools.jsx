@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import axios from 'axios';
+import { API_ENDPOINTS, default as API_BASE_URL } from '../config/api';
 
 const ShowSchools = () => {
   const [schools, setSchools] = useState([]);
@@ -11,7 +12,7 @@ const ShowSchools = () => {
     const fetchSchools = async () => {
       try {
         setLoading(true);
-        const response = await axios.get('http://localhost:3000/schools');
+        const response = await axios.get(API_ENDPOINTS.SCHOOLS);
         setSchools(response.data.schools || []);
         setError('');
       } catch (err) {
@@ -94,7 +95,7 @@ const ShowSchools = () => {
                 <div className="relative h-52 bg-gradient-to-br from-gray-100 to-gray-200">
                   {school.image ? (
                     <img
-                      src={`http://localhost:3000${school.image}`}
+                      src={`${API_BASE_URL}${school.image}`}
                       alt={school.name}
                       className="w-full h-full object-cover hover:scale-110 transition-transform duration-500"
                       onError={(e) => {
